@@ -64,8 +64,6 @@ async function unlock(pw,remember){
 document.getElementById('go').onclick=function(){unlock(document.getElementById('pw').value,document.getElementById('rem').checked)};
 document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('go').click()});
 document.getElementById('out').onclick=function(){localStorage.removeItem(KEYNAME);location.reload()};
-if(BLOB.plain){document.getElementById('gate').style.display='none';document.getElementById('out').style.display='none';document.getElementById('app').style.display='block';start(BLOB.plain);}
-else if(localStorage.getItem(KEYNAME))unlock(localStorage.getItem(KEYNAME),true);
 
 var D=[],C={},map,layer,mk={};
 function n(x){return parseInt(x,10)||0}
@@ -101,4 +99,6 @@ function start(d){
  draw();
  setTimeout(function(){map.invalidateSize();draw()},300);
 }
+if(BLOB.plain){document.getElementById('gate').style.display='none';document.getElementById('out').style.display='none';document.getElementById('app').style.display='block';start(BLOB.plain);}
+else if(localStorage.getItem(KEYNAME))unlock(localStorage.getItem(KEYNAME),true);
 </script></body></html>
